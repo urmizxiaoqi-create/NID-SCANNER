@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NID Quick Scanner — Purple Neon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚡ NEON NID SCANNER</h1>
+      <div class="badge-bar">
+        <span class="badge fast">⚡ INSTANT SCAN</span>
+        <span class="badge">🔦 FLASH TORCH</span>
+        <span class="badge">📋 1-CLICK COPY ALL</span>
+      </div>
+    </header>
+
+    <div class="scanner-box">
+      <div class="video-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <img id="previewImg" alt="NID Preview" />
+        <div class="cam-placeholder" id="camPlaceholder">
+          📷 Tap <b>Start Camera</b> or<br/>use <b>Upload Front / Back</b> below
+        </div>
+        <div class="scan-frame"></div>
+        <div class="laser-line"></div>
+      </div>
+
+      <div class="controls-grid">
+        <button type="button" class="btn btn-cyan" id="btnStartCam">📷 Start Camera</button>
+        <button type="button" class="btn btn-torch" id="btnTorch">🔦 Flash: OFF</button>
+        <button type="button" class="btn btn-primary" id="btnScanFront">⚡ Scan Front</button>
+        <button type="button" class="btn btn-primary" id="btnScanBack">⚡ Scan Back</button>
+      </div>
+
+      <div class="upload-row">
+        <label class="file-label" for="uploadFront">
+          📁 Upload Front
+          <input type="file" id="uploadFront" accept="image/*" />
+        </label>
+        <label class="file-label" for="uploadBack">
+          📁 Upload Back
+          <input type="file" id="uploadBack" accept="image/*" />
+        </label>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="scanStatus">● Ready — Tap Scan or Upload</span>
+      <span id="scanSpeed">0.00s</span>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="btn btn-copy-all" id="btnCopyAll">📋 COPY ALL DETAILS</button>
+      <button type="button" class="btn btn-clear" id="btnClear">🗑️ Clear</button>
+    </div>
+
+    <div class="fields-card">
+      <div class="field-group">
+        <div class="field-header">
+          <label for="fNameBn">1. Name (বাংলা নাম)</label>
+          <button type="button" class="mini-copy" data-target="fNameBn">Copy</button>
+        </div>
+        <input type="text" id="fNameBn" placeholder="যেমন: মোঃ তানভীর আহমেদ" />
+      </div>
+
+      <div class="field-group">
+        <div class="field-header">
+          <label for="fNameEn">2. English Name</label>
+          <button type="button" class="mini-copy" data-target="fNameEn">Copy</button>
+        </div>
+        <input type="text" id="fNameEn" placeholder="e.g. MD. TANVIR AHMED" />
+      </div>
+
+      <div class="field-group">
+        <div class="field-header">
+          <label for="fNid">3. NID NO.</label>
+          <button type="button" class="mini-copy" data-target="fNid">Copy</button>
+        </div>
+        <input type="text" id="fNid" placeholder="e.g. 1998456789123" />
+      </div>
+
+      <div class="field-group">
+        <div class="field-header">
+          <label for="fDob">4. Date of Birth</label>
+          <button type="button" class="mini-copy" data-target="fDob">Copy</button>
+        </div>
+        <input type="text" id="fDob" placeholder="e.g. 15 Aug 1998" />
+      </div>
+
+      <div class="field-group">
+        <div class="field-header">
+          <label for="fFatherBn">5. Father's Name (বাংলা)</label>
+          <button type="button" class="mini-copy" data-target="fFatherBn">Copy</button>
+        </div>
+        <input type="text" id="fFatherBn" placeholder="পিতার নাম (বাংলায়)" />
+      </div>
+
+      <div class="field-group">
+        <div class="field-header">
+          <label for="fFatherEn">6. Father's Name (English)</label>
+          <button type="button" class="mini-copy" data-target="fFatherEn">Copy</button>
+        </div>
+        <input type="text" id="fFatherEn" placeholder="FATHER'S NAME IN ENGLISH" />
+      </div>
+
+      <div class="field-group">
+        <div class="field-header">
+          <label for="fMotherBn">7. Mother's Name (বাংলা)</label>
+          <button type="button" class="mini-copy" data-target="fMotherBn">Copy</button>
+        </div>
+        <input type="text" id="fMotherBn" placeholder="মাতার নাম (বাংলায়)" />
+      </div>
+
+      <div class="field-group">
+        <div class="field-header">
+          <label for="fMotherEn">8. Mother's Name (English)</label>
+          <button type="button" class="mini-copy" data-target="fMotherEn">Copy</button>
+        </div>
+        <input type="text" id="fMotherEn" placeholder="MOTHER'S NAME IN ENGLISH" />
+      </div>
+
+      <div class="field-group">
+        <div class="field-header">
+          <label for="fUnionWard">9. Union / Ward No. (ইউনিয়ন / ওয়ার্ড নং)</label>
+          <button type="button" class="mini-copy" data-target="fUnionWard">Copy</button>
+        </div>
+        <input type="text" id="fUnionWard" placeholder="যেমন: ওয়ার্ড নং-০৫ / ইউনিয়ন: চান্দগাঁও" />
+      </div>
+
+      <div class="field-group">
+        <div class="field-header">
+          <label for="fLocation">10. Full Location / Address (সম্পূর্ণ ঠিকানা)</label>
+          <button type="button" class="mini-copy" data-target="fLocation">Copy</button>
+        </div>
+        <textarea id="fLocation" placeholder="বাসা/হোল্ডিং, গ্রাম/রাস্তা, ডাকঘর, উপজেলা, জেলা"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="workCanvas" style="display:none;"></canvas>
+  <div class="toast" id="toast">Done!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
